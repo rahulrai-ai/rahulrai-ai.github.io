@@ -35,6 +35,7 @@ html {
     scroll-behavior: smooth;
     font-size: 16px;
     background-color: var(--bg-color);
+    overflow-x: hidden;
 }
 
 body {
@@ -788,16 +789,77 @@ footer {
 
 /* Media Queries */
 @media (max-width: 768px) {
-    .hero { flex-direction: column; text-align: center; padding-top: 8rem; }
-    .hero-content { align-items: center; display: flex; flex-direction: column; }
-    .name { font-size: 3.5rem; }
-    .hero-visual { margin-top: 4rem; justify-content: center; }
-    .hero-image { width: 300px; height: 300px; }
-    .about-content { grid-template-columns: 1fr; }
+    section { padding: 5rem 5% 2rem; }
+    .section-title { font-size: 2.2rem; margin-bottom: 2rem; }
+    
+    .hero { flex-direction: column; text-align: center; padding-top: 7rem; }
+    .hero-content { align-items: center; display: flex; flex-direction: column; width: 100%; }
+    .name { font-size: 2.5rem; }
+    .title { font-size: 1.4rem; min-height: 2rem; margin-bottom: 1.5rem; }
+    .hero-actions { flex-direction: column; width: 100%; gap: 1rem; }
+    .hero-actions .btn { width: 100%; justify-content: center; }
+    .hero-visual { margin-top: 2rem; justify-content: center; }
+    .hero-image { width: 250px; height: 250px; }
+    
+    .about-content { grid-template-columns: 1fr; gap: 2rem; }
+    .edu-item { flex-direction: column; text-align: center; padding: 1.5rem; }
+    .edu-item span { position: static; margin-top: 1rem; display: inline-block; }
+    .stat-box { padding: 1.5rem; }
+    
+    .skills-container { grid-template-columns: 1fr; gap: 1.5rem; }
+    .skill-category { padding: 1.5rem; }
+    
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .dash-card { padding: 1.5rem; }
+    .stats-row { flex-wrap: wrap; gap: 1rem; justify-content: space-around; }
+    
     .timeline::before { left: 20px; }
-    .timeline-item { padding-left: 50px; }
-    .timeline-dot { left: 16px; }
-    .nav-links { display: none; }
+    .timeline-item { padding-left: 45px; margin-bottom: 2.5rem; }
+    .timeline-dot { left: 16px; top: 25px; }
+    .timeline-content { padding: 1.5rem; }
+    
+    .projects-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    
+    .contact-container { padding: 0; }
+    .info-item { flex-direction: column; text-align: center; gap: 1rem; padding: 1.5rem; }
+    
+    .mobile-menu-btn { display: block !important; }
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: var(--nav-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 4rem;
+        transition: left 0.3s ease;
+        padding-bottom: 2rem;
+        gap: 2rem;
+    }
+    .nav-links.active {
+        left: 0;
+    }
+    .nav-links a { font-size: 1.2rem; }
+    
+    .partner-logo img { max-height: 40px !important; }
+
+    /* Disable custom cursor on mobile */
+    body { cursor: auto; }
+    .cursor-dot, .cursor-outline { display: none !important; }
+
+    /* Adjust navbar padding for mobile */
+    .navbar { padding: 1rem 5%; }
+}
+
+@media (max-width: 480px) {
+    .name { font-size: 2rem; }
+    .section-title { font-size: 1.8rem; }
+    .hero-image { width: 200px; height: 200px; }
 }
 
 /* Floating Gems & Pearls Effect */
