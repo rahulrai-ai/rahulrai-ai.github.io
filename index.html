@@ -17,7 +17,7 @@
     
     <nav class="navbar">
         <a href="#" class="logo">RK.</a>
-        <ul class="nav-links">
+        <ul class="nav-links" id="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#dashboard">Dashboard</a></li>
@@ -27,9 +27,14 @@
             <li><a href="#certifications">Certifications</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
-        <button class="theme-toggle" id="theme-toggle">
-            <i class="fa-solid fa-moon"></i>
-        </button>
+        <div class="nav-controls" style="display: flex; align-items: center; gap: 1rem;">
+            <button class="theme-toggle" id="theme-toggle">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" style="display: none; background: none; border: none; font-size: 1.5rem; color: var(--text-color); cursor: pointer;">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
     </nav>
 
     <main>
@@ -168,9 +173,9 @@
                         <h3>GitHub Live Stats</h3>
                     </div>
                     <div class="stats-row" id="github-stats-container">
-                        <div class="stat-item"><span class="stat-value">...</span><span class="stat-label">Repos</span></div>
-                        <div class="stat-item"><span class="stat-value">...</span><span class="stat-label">Followers</span></div>
-                        <div class="stat-item"><span class="stat-value">...</span><span class="stat-label">Following</span></div>
+                        <div class="stat-item"><div class="skeleton skeleton-value"></div><span class="stat-label">Repos</span></div>
+                        <div class="stat-item"><div class="skeleton skeleton-value"></div><span class="stat-label">Followers</span></div>
+                        <div class="stat-item"><div class="skeleton skeleton-value"></div><span class="stat-label">Following</span></div>
                     </div>
                 </div>
 
@@ -181,7 +186,31 @@
                         <h3>Latest Repositories</h3>
                     </div>
                     <div class="repos-list" id="github-repos-container">
-                        <p style="color: var(--text-muted); font-size: 0.9rem;">Loading live repositories...</p>
+                        <!-- Skeletons while loading -->
+                        <div class="repo-card" style="pointer-events: none;">
+                            <div class="repo-header">
+                                <div class="skeleton skeleton-title"></div>
+                                <div class="skeleton" style="width: 40px; height: 18px; border-radius: 9999px;"></div>
+                            </div>
+                            <div class="skeleton skeleton-text"></div>
+                            <div class="skeleton skeleton-text" style="width: 80%;"></div>
+                        </div>
+                        <div class="repo-card" style="pointer-events: none;">
+                            <div class="repo-header">
+                                <div class="skeleton skeleton-title"></div>
+                                <div class="skeleton" style="width: 40px; height: 18px; border-radius: 9999px;"></div>
+                            </div>
+                            <div class="skeleton skeleton-text"></div>
+                            <div class="skeleton skeleton-text" style="width: 60%;"></div>
+                        </div>
+                        <div class="repo-card" style="pointer-events: none;">
+                            <div class="repo-header">
+                                <div class="skeleton skeleton-title"></div>
+                                <div class="skeleton" style="width: 40px; height: 18px; border-radius: 9999px;"></div>
+                            </div>
+                            <div class="skeleton skeleton-text"></div>
+                            <div class="skeleton skeleton-text" style="width: 70%;"></div>
+                        </div>
                     </div>
                 </div>
 

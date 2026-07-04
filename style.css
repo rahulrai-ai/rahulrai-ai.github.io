@@ -862,6 +862,39 @@ footer {
     .hero-image { width: 200px; height: 200px; }
 }
 
+/* Skeleton Loader */
+.skeleton {
+    background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: 8px;
+}
+
+[data-theme="light"] .skeleton {
+    background: linear-gradient(90deg, rgba(0,0,0,0.03) 25%, rgba(0,0,0,0.08) 50%, rgba(0,0,0,0.03) 75%);
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.skeleton-text {
+    height: 0.9rem;
+    margin-bottom: 0.5rem;
+    width: 100%;
+}
+.skeleton-title {
+    height: 1.2rem;
+    width: 60%;
+    margin-bottom: 0.2rem;
+}
+.skeleton-value {
+    height: 2.5rem;
+    width: 3.5rem;
+    margin-bottom: 0.5rem;
+}
+
 /* Floating Gems & Pearls Effect */
 #gem-container {
     position: fixed;
