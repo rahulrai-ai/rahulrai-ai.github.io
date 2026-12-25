@@ -144,7 +144,7 @@ document.querySelectorAll('.glass-card, .edu-item, .skill-category, .timeline-co
 
 // Live Dashboard Fetching (GitHub)
 async function fetchGitHubData() {
-    const username = 'rahulrai-02';
+    const username = 'rahulrai-ai';
     try {
         // Fetch User Data
         const userRes = await fetch(`https://api.github.com/users/${username}`);
